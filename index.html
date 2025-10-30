@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW AI Command Center</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Sci-Fi Font (Orbitron) and modern font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Global & Custom Styles */
+        :root {
+            --neon-blue: #00FFFF;
+            --neon-purple: #FF00FF;
+            --dark-bg: #03001C;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: #E0F7FA;
+            /* Optional: Matrix-style repeating background */
+            background-image: radial-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Neon Text Effect */
+        .text-neon-blue {
+            text-shadow: 0 0 4px var(--neon-blue), 0 0 8px var(--neon-blue), 0 0 12px rgba(0, 255, 255, 0.5);
+            color: var(--neon-blue);
+        }
+        .text-neon-purple {
+            text-shadow: 0 0 4px var(--neon-purple), 0 0 8px var(--neon-purple), 0 0 12px rgba(255, 0, 255, 0.5);
+            color: var(--neon-purple);
+        }
+
+        /* Glitch Animation (Subtle) */
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 var(--neon-blue), -2px 0 var(--neon-purple); }
+            25% { text-shadow: -2px 0 var(--neon-blue), 2px 0 var(--neon-purple); }
+            50% { text-shadow: 1px 0 var(--neon-blue), -1px 0 var(--neon-purple); }
+            75% { text-shadow: -1px 0 var(--neon-blue), 1px 0 var(--neon-purple); }
+            100% { text-shadow: 2px 0 var(--neon-blue), -2px 0 var(--neon-purple); }
+        }
+        .animate-glitch {
+            animation: glitch 1.5s infinite alternate;
+        }
+
+        /* Glowing Button Effect */
+        .btn-glow {
+            box-shadow: 0 0 8px var(--neon-blue), 0 0 15px var(--neon-purple);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 12px var(--neon-blue), 0 0 25px var(--neon-purple);
+            transform: scale(1.05);
+        }
+
+        /* Car Glow Animation */
+        @keyframes car-pulse {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--neon-blue)); }
+            50% { filter: drop-shadow(0 0 15px var(--neon-purple)) drop-shadow(0 0 10px var(--neon-blue)); }
+        }
+        .car-glow {
+            animation: car-pulse 4s infinite alternate;
+        }
+
+        /* Speedometer Animation */
+        @keyframes speed-pulse {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(-5px); opacity: 0.9; }
+        }
+        .speed-gauge-line {
+            height: 100%;
+            width: 10px;
+            background-color: var(--neon-blue);
+            box-shadow: 0 0 5px var(--neon-blue);
+            animation: speed-pulse 1s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-900 selection:text-white">
+
+    <!-- Header & Navigation -->
+    <header class="p-4 border-b border-cyan-800 border-opacity-30 sticky top-0 z-10 backdrop-blur-md bg-dark-bg bg-opacity-80">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-3xl font-black text-neon-blue">
+                BMW<span class="text-neon-purple">|AI</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-semibold">
+                <a href="#hero" class="hover:text-neon-blue transition duration-200">Home</a>
+                <a href="#fusion" class="hover:text-neon-blue transition duration-200">AI x Power</a>
+                <a href="#speed" class="hover:text-neon-blue transition duration-200">Intelligence</a>
+                <a href="#garage" class="hover:text-neon-blue transition duration-200">Garage</a>
+                <a href="#" class="btn-glow bg-transparent border border-neon-blue text-neon-blue px-4 py-1 rounded-lg">Register</a>
+            </nav>
+            <button class="md:hidden text-2xl text-neon-blue">☰</button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+
+        <!-- 1. Hero Section (Animated Text & Car) -->
+        <section id="hero" class="h-[80vh] flex flex-col justify-center items-center text-center p-6 pt-16">
+            <h1 class="text-4xl sm:text-6xl lg:text-8xl font-black text-white mb-8 animate-glitch">
+                <span class="text-neon-purple">Welcome to the Future</span>
+                <span class="block mt-2 text-neon-blue">— Powered by AI & BMW</span>
+            </h1>
+
+            <!-- Placeholder for 3D/Rotating Car Graphic -->
+            <div class="relative w-full max-w-2xl mt-12">
+                <!-- Using a BMW M5 placeholder image and applying heavy CSS glow/rotation -->
+                <img src="https://placehold.co/800x400/03001C/E0F7FA?text=BMW+M5+Concept" 
+                     alt="Futuristic BMW M5 Concept" 
+                     class="w-full h-auto object-contain car-glow transform transition-transform duration-1000 rotate-6 hover:rotate-0"
+                     style="filter: drop-shadow(0 0 20px var(--neon-purple)) drop-shadow(0 0 10px var(--neon-blue)); animation: car-pulse 4s infinite alternate;">
+                <p class="absolute bottom-0 left-1/2 -translate-x-1/2 text-sm uppercase tracking-widest text-gray-500 mt-4">Autonomous Command Module</p>
+            </div>
+        </section>
+
+        <!-- Separator Line -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-neon-blue to-transparent my-16 opacity-50"></div>
+
+        <!-- 2. "AI x Engine Power" Section (Fusion) -->
+        <section id="fusion" class="py-20 p-6">
+            <h2 class="text-5xl font-bold mb-12 text-center text-neon-purple uppercase">
+                AI <span class="text-white">x</span> Engine Power
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- GEMINI-POWERED FEATURE -->
+                <div class="bg-black p-8 rounded-xl border border-neon-blue border-opacity-20 shadow-xl btn-glow">
+                    <h3 class="text-3xl font-semibold mb-4 text-neon-blue">The Digital Synergy ✨</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        The Neural Drive System (NDS) constantly learns. Input a driving scenario and let the AI generate a real-time NDS Protocol.
+                    </p>
+                    
+                    <textarea id="scenario-input" rows="3" placeholder="Example: Mountain pass, heavy rain, prioritize grip and stability."
+                        class="w-full p-3 bg-gray-900 border border-cyan-700 text-neon-blue rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-neon-purple"></textarea>
+                    
+                    <button id="generate-protocol-btn" onclick="generateNDSProtocol()"
+                        class="btn-glow bg-neon-purple text-white px-6 py-2 rounded-full font-semibold border-none w-full disabled:opacity-50">
+                        Generate AI Protocol ✨
+                    </button>
+                    
+                    <!-- Output Area -->
+                    <div id="protocol-output" class="mt-8 pt-4 border-t border-cyan-800 border-opacity-30">
+                        <h4 class="text-xl font-semibold text-neon-purple mb-2" id="protocol-title">NDS Protocol: Standby</h4>
+                        <p class="text-sm text-gray-400 font-mono whitespace-pre-wrap" id="protocol-text">
+                            Awaiting scenario input...
+                        </p>
+                        <p class="text-xs mt-2 text-cyan-500 hidden" id="loading-indicator">
+                            <span class="animate-pulse">Analyzing neural data... Calculating optimal torque vectoring...</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- END GEMINI-POWERED FEATURE -->
+                
+                <!-- Graphic Placeholder: AI Circuitry on an Engine Block -->
+                <div class="h-64 bg-gray-900 rounded-xl flex items-center justify-center p-6 border border-neon-purple border-opacity-20 relative overflow-hidden">
+                    <div class="w-full h-full absolute top-0 left-0">
+                        <!-- Matrix Rain Effect -->
+                        <canvas id="matrix-rain" class="w-full h-full opacity-30"></canvas>
+                    </div>
+                    <div class="z-10 text-center">
+                        <svg class="w-24 h-24 mx-auto text-neon-blue mb-2" fill="currentColor" viewBox="0 0 24 24">
+                           <!-- Abstract AI/Engine Icon -->
+                          <path d="M12 2L2 22h20L12 2zm0 13c-2.76 0-5 2.24-5 5h10c0-2.76-2.24-5-5-5zM12 4l8 16H4l8-16z"/>
+                          <circle cx="12" cy="18" r="1.5"/>
+                        </svg>
+                        <p class="text-xl font-bold text-neon-blue">AI-Optimized Core</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. "Speed Meets Intelligence" Section (Speedometer) -->
+        <section id="speed" class="py-20 p-6">
+            <h2 class="text-5xl font-bold mb-16 text-center text-neon-blue uppercase">
+                Speed Meets Intelligence
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <div class="col-span-2">
+                    <h3 class="text-3xl font-semibold mb-4 text-neon-purple">Predictive Dynamics Interface</h3>
+                    <p class="text-gray-300 leading-relaxed mb-8">
+                        The vehicle's intelligence layer anticipates road conditions and driver intent milliseconds before they occur. The **PreCog Display** shows not just your current velocity, but the optimal speed and trajectory needed to maintain flow and safety, even at extreme limits.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="p-3 bg-gray-800 rounded-lg text-neon-blue text-sm font-mono">Latency: 1.2ms</div>
+                        <div class="p-3 bg-gray-800 rounded-lg text-neon-blue text-sm font-mono">G-Force: Adaptive</div>
+                        <div class="p-3 bg-gray-800 rounded-lg text-neon-blue text-sm font-mono">Mode: Stealth/Attack</div>
+                    </div>
+                </div>
+
+                <!-- Futuristic Speedometer Animation -->
+                <div class="md:col-span-1 flex justify-center items-center h-48">
+                    <div id="speed-gauge" class="w-20 h-full border-r-4 border-l-4 border-neon-blue rounded-xl bg-gray-900 shadow-2xl overflow-hidden relative p-2">
+                        <!-- Simulated Digital Readout -->
+                        <div class="text-center text-4xl font-bold text-neon-purple font-mono mb-2" id="speed-display">000</div>
+                        <!-- Animated Speed Indicator -->
+                        <div class="flex flex-col-reverse justify-end h-32 space-y-1">
+                            <!-- Lines representing rising speed -->
+                            <div class="speed-gauge-line w-1/2"></div>
+                            <div class="speed-gauge-line w-3/4" style="animation-delay: 0.1s;"></div>
+                            <div class="speed-gauge-line w-full" style="animation-delay: 0.2s;"></div>
+                            <div class="speed-gauge-line w-1/4" style="animation-delay: 0.3s;"></div>
+                            <div class="speed-gauge-line w-1/2" style="animation-delay: 0.4s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Separator Line -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-neon-purple to-transparent my-16 opacity-50"></div>
+
+        <!-- 4. "My Dream Garage" Section (Gallery) -->
+        <section id="garage" class="py-20 p-6">
+            <h2 class="text-5xl font-bold mb-12 text-center text-neon-purple uppercase">
+                Dream Garage Protocol
+            </h2>
+            <p class="text-center max-w-2xl mx-auto text-gray-400 mb-12">
+                Curated concept vehicles powered by the latest NDS neural technology. Hover to activate visual diagnostics.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Garage Card 1 -->
+                <div class="group relative overflow-hidden rounded-xl bg-gray-900 border border-cyan-900 hover:border-neon-blue transition duration-300">
+                    <img src="https://placehold.co/600x400/080518/00FFFF?text=BMW+i8+AI" alt="BMW i8 AI Concept" class="w-full h-48 object-cover transition-all duration-500 group-hover:scale-105">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1 text-neon-blue group-hover:text-neon-purple">i8 Interceptor</h3>
+                        <p class="text-gray-400 text-sm">Lightweight chassis, dedicated quantum processor.</p>
+                    </div>
+                    <!-- Hover Glow Effect -->
+                    <div class="absolute inset-0 bg-transparent transition-all duration-500 group-hover:shadow-[0_0_20px_var(--neon-blue)_inset]"></div>
+                </div>
+
+                <!-- Garage Card 2 -->
+                <div class="group relative overflow-hidden rounded-xl bg-gray-900 border border-cyan-900 hover:border-neon-blue transition duration-300">
+                    <img src="https://placehold.co/600x400/080518/FF00FF?text=BMW+X9+Matrix" alt="BMW X9 Matrix SUV" class="w-full h-48 object-cover transition-all duration-500 group-hover:scale-105">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1 text-neon-blue group-hover:text-neon-purple">X9 Matrix</h3>
+                        <p class="text-gray-400 text-sm">All-terrain dominance, self-repairing nanotech armor.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-transparent transition-all duration-500 group-hover:shadow-[0_0_20px_var(--neon-purple)_inset]"></div>
+                </div>
+
+                <!-- Garage Card 3 -->
+                <div class="group relative overflow-hidden rounded-xl bg-gray-900 border border-cyan-900 hover:border-neon-blue transition duration-300">
+                    <img src="https://placehold.co/600x400/080518/00FFFF?text=BMW+M3+Cyborg" alt="BMW M3 Cyborg Coupe" class="w-full h-48 object-cover transition-all duration-500 group-hover:scale-105">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1 text-neon-blue group-hover:text-neon-purple">M3 Cyborg</h3>
+                        <p class="text-gray-400 text-sm">Hyper-responsive steering, emotion-linked acceleration.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-transparent transition-all duration-500 group-hover:shadow-[0_0_20px_var(--neon-blue)_inset]"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 p-8 border-t border-cyan-800 border-opacity-30 text-center">
+        <p class="text-sm text-gray-500">
+            &copy; 2077 BMW AI. All rights reserved.
+        </p>
+        <p class="text-sm mt-2 font-mono text-neon-purple">
+            Created by Sekharwaa — The AI Engineer in Progress 💀
+        </p>
+    </footer>
+
+    <!-- JavaScript for Dynamic Effects and GEMINI API -->
+    <script>
+        const apiKey = ""; // API key is left empty; will be provided by environment.
+        const TEXT_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // Get elements for the new NDS feature
+        const scenarioInput = document.getElementById('scenario-input');
+        const generateButton = document.getElementById('generate-protocol-btn');
+        const protocolTitle = document.getElementById('protocol-title');
+        const protocolText = document.getElementById('protocol-text');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        
+        // --- Gemini API Logic for NDS Protocol ---
+
+        async function generateNDSProtocol() {
+            const scenario = scenarioInput.value.trim();
+
+            if (scenario.length < 10) {
+                protocolText.textContent = "Error: Input required. Please describe a driving scenario (minimum 10 characters).";
+                protocolTitle.textContent = "NDS Protocol: Input Error";
+                return;
+            }
+
+            // Set loading state
+            generateButton.disabled = true;
+            loadingIndicator.classList.remove('hidden');
+            protocolTitle.textContent = "NDS Protocol: Initiating Neural Scan...";
+            protocolText.textContent = "Optimizing data flow through the quantum processor...";
+
+            const systemPrompt = `You are the Neural Drive System (NDS) AI for a futuristic BMW. Your goal is to generate a detailed, highly technical-sounding, and futuristic NDS Protocol in response to a driver's scenario. The response must be formatted as markdown text with clear sections for 'CORE OBJECTIVES', 'ENGINE MANAGEMENT', and 'CHASSIS/SUSPENSION'. Use a serious, high-tech tone and futuristic language (e.g., 'torque vectoring', 'neural mesh', 'adaptive dampening').`;
+            
+            const userQuery = `Scenario: ${scenario}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetch(TEXT_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                
+                const result = await response.json();
+                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (generatedText) {
+                    protocolTitle.textContent = `NDS Protocol: Active Mode (Scenario: ${scenario})`;
+                    
+                    // Simple conversion of markdown headers for display in a <p> tag
+                    let formattedText = generatedText
+                        .replace(/### (.*)/g, '\n\n$1\n---') // Replace level 3 markdown headers
+                        .replace(/## (.*)/g, '\n\n$1\n---') // Replace level 2 markdown headers
+                        .replace(/\* (.*)/g, '• $1'); // Replace list items
+                    
+                    protocolText.textContent = formattedText.trim();
+                } else {
+                    throw new Error("AI response structure error.");
+                }
+
+            } catch (error) {
+                console.error("Gemini API Protocol Generation failed:", error);
+                protocolTitle.textContent = "NDS Protocol: System Error";
+                protocolText.textContent = `CRITICAL FAILURE: Failed to establish neural link. Reason: ${error.message}. Please reboot the interface.`;
+            } finally {
+                // Reset loading state
+                generateButton.disabled = false;
+                loadingIndicator.classList.add('hidden');
+            }
+        }
+
+
+        // Matrix Rain Effect for the fusion section background (Canvas)
+        const canvas = document.getElementById('matrix-rain');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            let cols;
+            let ypos;
+
+            function resizeCanvas() {
+                w = canvas.width = canvas.clientWidth;
+                h = canvas.height = canvas.clientHeight;
+                cols = Math.floor(w / 20) + 1;
+                ypos = Array(cols).fill(0);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Function to draw the matrix rain effect
+            function drawMatrix() {
+                // Dim the background slightly
+                ctx.fillStyle = 'rgba(3, 0, 28, 0.1)';
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.fillStyle = 'var(--neon-blue)'; // Neon blue characters
+                ctx.font = '15pt Poppins';
+
+                // Loop through drops
+                for (let i = 0; i < cols; i++) {
+                    const text = String.fromCharCode(48 + Math.random() * 75);
+                    const x = i * 20;
+                    const y = ypos[i];
+                    ctx.fillText(text, x, y);
+
+                    // Send the drop back to the top randomly
+                    if (y > 100 + Math.random() * 10000) {
+                        ypos[i] = 0;
+                    } else {
+                        ypos[i] = y + 20;
+                    }
+                }
+            }
+
+            // Start the rain loop
+            setInterval(drawMatrix, 50);
+        }
+
+
+        // Simple Speedometer Simulation (updates the speed text)
+        const speedDisplay = document.getElementById('speed-display');
+        let currentSpeed = 0;
+        let targetSpeed = 250;
+        let accelerating = true;
+
+        function updateSpeedometer() {
+            if (accelerating) {
+                currentSpeed += Math.floor(Math.random() * 5) + 1; // Increase speed
+                if (currentSpeed >= targetSpeed) {
+                    accelerating = false;
+                    targetSpeed = 100; // New lower target speed
+                }
+            } else {
+                currentSpeed -= Math.floor(Math.random() * 5) + 1; // Decrease speed
+                if (currentSpeed <= targetSpeed) {
+                    accelerating = true;
+                    targetSpeed = 350; // New higher target speed
+                }
+            }
+
+            // Clamp the speed display
+            currentSpeed = Math.max(0, Math.min(400, currentSpeed));
+
+            // Update the display with leading zeros
+            speedDisplay.textContent = String(Math.floor(currentSpeed)).padStart(3, '0');
+        }
+
+        // Start the speed simulation loop
+        setInterval(updateSpeedometer, 100);
+    </script>
+</body>
+</html>
